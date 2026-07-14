@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกข้อมูลลูกค้า - บริษัท ปัญญา จำกัด</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl overflow-hidden border border-blue-100 transform transition-all hover:shadow-2xl">
+        
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 p-6 text-center text-white relative">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-white opacity-10 rounded-full blur-xl"></div>
+            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-white opacity-10 rounded-full blur-xl"></div>
+            
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-3 backdrop-blur-sm">
+                <i class="fa-solid fa-address-card text-2xl text-white"></i>
+            </div>
+            <h1 class="text-2xl font-bold tracking-wide">บริษัท ปัญญา จำกัด</h1>
+            <p class="text-blue-100 text-sm mt-1 font-light">ระบบบันทึกข้อมูลลูกค้าใหม่ (Customer Registration)</p>
+        </div>
+
+        <form id="customerForm" class="p-6 space-y-5">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <i class="fa-regular fa-user text-blue-500 mr-1.5"></i>ชื่อจริง
+                    </label>
+                    <input type="text" id="firstName" name="firstName" required 
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all text-slate-800 placeholder-slate-400"
+                        placeholder="กรอกชื่อจริง">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <i class="fa-regular fa-user text-blue-500 mr-1.5"></i>นามสกุล
+                    </label>
+                    <input type="text" id="lastName" name="lastName" required 
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all text-slate-800 placeholder-slate-400"
+                        placeholder="กรอกนามสกุล">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    <i class="fa-regular fa-envelope text-blue-500 mr-1.5"></i>อีเมล
+                </label>
+                <input type="email" id="email" name="email" required 
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all text-slate-800 placeholder-slate-400"
+                    placeholder="example@email.com">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                    <i class="fa-solid fa-phone text-blue-500 mr-1.5"></i>เบอร์โทรศัพท์
+                </label>
+                <input type="tel" id="phone" name="phone" required pattern="[0-9]{9,10}"
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all text-slate-800 placeholder-slate-400"
+                    placeholder="เช่น 0812345678">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+                    <i class="fa-solid fa-tags text-blue-500 mr-1.5"></i>ประเภทลูกค้า
+                </label>
+                <div class="grid grid-cols-3 gap-3">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="customerType" value="ปวช" required class="peer sr-only">
+                        <div class="text-center py-2.5 rounded-lg border border-slate-200 text-slate-700 font-medium peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-600 hover:bg-slate-50 transition-all text-sm">
+                            ปวช
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="customerType" value="ปวส" class="peer sr-only">
+                        <div class="text-center py-2.5 rounded-lg border border-slate-200 text-slate-700 font-medium peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-600 hover:bg-slate-50 transition-all text-sm">
+                            ปวส
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="customerType" value="ปตท" class="peer sr-only">
+                        <div class="text-center py-2.5 rounded-lg border border-slate-200 text-slate-700 font-medium peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-600 hover:bg-slate-50 transition-all text-sm">
+                            ปตท
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn"
+                class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-semibold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 transform active:scale-95 mt-4">
+                <span id="btnText">บันทึกข้อมูลลูกค้า</span>
+                <i class="fa-solid fa-paper-plane" id="btnIcon"></i>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('customerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        
+        // Action URL สำหรับ Google Apps Script
+        const webAppUrl = 'https://script.google.com/macros/s/AKfycbyQ3zbBBQF_eZMJfYaNnx5nGw04Wckw8YrvytQJhCXdNqN1P3gl1p9UAAeBsEmhy4hU/exec';
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // แสดงสถานะกำลังส่งข้อมูล ป้องกันการสแปมปุ่ม
+            submitBtn.disabled = true;
+            btnText.innerText = 'กำลังบันทึกข้อมูล...';
+            btnIcon.className = 'fa-solid fa-circle-notch animate-spin';
+            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+            // รวบรวมข้อมูลจากอินพุต
+            const formData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                customerType: document.querySelector('input[name="customerType"]:checked').value
+            };
+
+            try {
+                // ส่งข้อมูลไปยัง Google Apps Script (ใช้วิธีส่งแบบ text/plain หลีกเลี่ยงปัญหา CORS Preflight)
+                const response = await fetch(webAppUrl, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success' || result.result === 'success') {
+                    // แสดงแจ้งเตือนเมื่อสำเร็จแบบสวยงาม
+                    Swal.fire({
+                        title: 'บันทึกสำเร็จ!',
+                        text: 'ข้อมูลลูกค้าของ บริษัท ปัญญา จำกัด ถูกจัดเก็บเรียบร้อยแล้ว',
+                        icon: 'success',
+                        confirmButtonText: 'ตกลง',
+                        confirmButtonColor: '#2563eb'
+                    });
+                    form.reset(); // ล้างฟอร์มเพื่อบันทึกรายการถัดไป
+                } else {
+                    throw new Error(result.message || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                // แสดงแจ้งเตือนเมื่อเกิดข้อผิดพลาด
+                Swal.fire({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'ไม่สามารถส่งข้อมูลได้ กรุณาตรวจสอบการตั้งค่า Apps Script หรือลองใหม่อีกครั้ง (' + error.message + ')',
+                    icon: 'error',
+                    confirmButtonText: 'รับทราบ',
+                    confirmButtonColor: '#2563eb'
+                });
+            } finally {
+                // คืนค่าปุ่มให้กลับมาเป็นปกติ
+                submitBtn.disabled = false;
+                btnText.innerText = 'บันทึกข้อมูลลูกค้า';
+                btnIcon.className = 'fa-solid fa-paper-plane';
+                submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }
+        });
+    </script>
+</body>
+</html>
